@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Government of Jharkhand - Smart Tourism Platform Design System
+All colors MUST be HSL and follow official government branding.
+*/
+
+@layer base {
+  :root {
+    /* Government Brand Colors - Tri-color theme */
+    --gov-saffron: 25 100% 60%;
+    --gov-white: 0 0% 100%;
+    --gov-green: 120 100% 25%;
+    --gov-blue: 220 100% 30%;
+    --gov-navy: 220 50% 15%;
+    
+    /* Background system */
+    --background: 220 15% 97%;
+    --background-alt: 220 20% 94%;
+    --foreground: 220 50% 10%;
+
+    /* Card system with government styling */
+    --card: 0 0% 100%;
+    --card-foreground: 220 50% 15%;
+    --card-shadow: 220 15% 85%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 50% 15%;
+
+    /* Primary uses government blue */
+    --primary: 220 100% 30%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 220 100% 25%;
+
+    /* Secondary uses saffron accent */
+    --secondary: 25 100% 95%;
+    --secondary-foreground: 25 100% 30%;
+
+    /* Muted tones for data presentation */
+    --muted: 220 15% 95%;
+    --muted-foreground: 220 25% 45%;
+
+    /* Accent uses green theme */
+    --accent: 120 100% 95%;
+    --accent-foreground: 120 100% 20%;
+
+    /* Alert/Emergency colors */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --warning: 45 100% 50%;
+    --warning-foreground: 45 100% 15%;
+    --success: 120 60% 40%;
+    --success-foreground: 0 0% 100%;
+
+    --border: 220 15% 88%;
+    --input: 220 15% 88%;
+    --ring: 220 100% 30%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar - Government styling */
+    --sidebar-background: 220 50% 15%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 25 100% 60%;
+    --sidebar-primary-foreground: 220 50% 15%;
+    --sidebar-accent: 220 30% 20%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 220 30% 25%;
+    --sidebar-ring: 25 100% 60%;
+
+    /* Government gradients */
+    --gradient-tricolor: linear-gradient(135deg, hsl(var(--gov-saffron)) 0%, hsl(var(--gov-white)) 50%, hsl(var(--gov-green)) 100%);
+    --gradient-official: linear-gradient(135deg, hsl(var(--gov-blue)) 0%, hsl(var(--gov-navy)) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(var(--card)) 0%, hsl(220 15% 99%) 100%);
+
+    /* Chart colors for data visualization */
+    --chart-1: 25 100% 60%;   /* Saffron */
+    --chart-2: 220 100% 30%;  /* Blue */
+    --chart-3: 120 100% 25%;  /* Green */
+    --chart-4: 280 60% 50%;   /* Purple */
+    --chart-5: 340 75% 55%;   /* Rose */
+  }
+
+  .dark {
+    --background: 220 50% 8%;
+    --background-alt: 220 50% 10%;
+    --foreground: 220 15% 95%;
+
+    --card: 220 50% 12%;
+    --card-foreground: 220 15% 95%;
+    --card-shadow: 220 50% 5%;
+
+    --popover: 220 50% 12%;
+    --popover-foreground: 220 15% 95%;
+
+    --primary: 25 100% 60%;
+    --primary-foreground: 220 50% 15%;
+    --primary-hover: 25 100% 55%;
+
+    --secondary: 220 30% 20%;
+    --secondary-foreground: 220 15% 95%;
+
+    --muted: 220 30% 15%;
+    --muted-foreground: 220 15% 70%;
+
+    --accent: 120 40% 20%;
+    --accent-foreground: 120 100% 90%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 30% 20%;
+    --input: 220 30% 20%;
+    --ring: 25 100% 60%;
+
+    --sidebar-background: 220 50% 5%;
+    --sidebar-foreground: 220 15% 85%;
+    --sidebar-primary: 25 100% 60%;
+    --sidebar-primary-foreground: 220 50% 15%;
+    --sidebar-accent: 220 30% 12%;
+    --sidebar-accent-foreground: 220 15% 85%;
+    --sidebar-border: 220 30% 15%;
+    --sidebar-ring: 25 100% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* Government dashboard specific styles */
+  .gov-card {
+    @apply bg-card text-card-foreground rounded-lg border shadow-md;
+    background: hsl(var(--card));
+    box-shadow: 0 4px 12px hsl(var(--card-shadow) / 0.15);
+  }
+
+  .gov-badge-saffron {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+    background-color: hsl(var(--gov-saffron) / 0.1);
+    color: hsl(var(--gov-saffron));
+    border: 1px solid hsl(var(--gov-saffron) / 0.2);
+  }
+
+  .gov-badge-green {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+    background-color: hsl(var(--gov-green) / 0.1);
+    color: hsl(var(--gov-green));
+    border: 1px solid hsl(var(--gov-green) / 0.2);
+  }
+
+  .gov-gradient-text {
+    background: linear-gradient(135deg, hsl(var(--gov-blue)) 0%, hsl(var(--gov-navy)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+  }
+}
+
